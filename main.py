@@ -1,2 +1,2 @@
-import os,json,re;d=re.compile('\w+').findall
-for o in os.listdir('/input'):a,t,i,s=json.load(open('/input/'+o)).values();t='yay,rant safe,quest,hug,visit rest,hype'.split(',')[ord(t[0])&7];json.dump(dict(remember=s.split(None,9),reply=' '.join((a,t,*[n for i in i if i>'d'and {s.lower()for s in d(s)if s[2:]}&set(d(i[6:].lower()))for n in d(i[6:])if n!=n.lower()],t))),open('/output/'+o[:-2]+'out','w'))
+import re,os,json;d=re.compile('\w+').findall
+for o in os.listdir('/input'):a,t,i,s=json.load(open('/input/'+o)).values();t='yay,rant safe,quest,hug,alone nap,hype'.split(',')[ord(t[0])%8];json.dump(dict(remember=s.split(None,9),reply=' '.join((a,t,*[n for i in i if i>'d'and {s.lower()for s in d(s)if s[2:]}&set(d(i[6:].lower()))for n in d(i[6:])if n!=n.lower()],t))),open('/output/'+o[:-2]+'out','w'))
